@@ -21,7 +21,12 @@ class AmkaValidatorTest {
         assertTrue(AmkaValidator.isValid(VALID_2000));
         assertTrue(AmkaValidator.isValid(VALID_1999));
     }
-
+    
+    @Test
+    void isValid_impossibleDate_returnsFalse() {
+        assertEquals(false, AmkaValidator.isValid("31025012340"));
+    }
+    
     @Test
     void isValid_wrongCheckDigit_returnsFalse() {
         assertFalse(AmkaValidator.isValid("01015012346"));
